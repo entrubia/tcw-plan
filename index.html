@@ -333,7 +333,7 @@ function renderMore(d){
 async function renderCover(d){const ci=d.cvimg;
  for(const [id,k] of [["cvT","title"],["cvN","name"]]){const el=document.getElementById(id),m=ci[k];if(el.querySelector("img"))continue;url(m).then(u=>{const im=new Image();im.alt="";im.width=m.w;im.height=m.h;im.onload=()=>el.classList.add("ok");im.src=u;el.appendChild(im)}).catch(()=>{})}
  const C=d.cover||{},n=d.items.filter(x=>x.iso>=PLAN.start).length;
- const S=[{v:n,l:"محتوى في الخطة الحالية"},{v:C.growth??null,l:"نمو المتابعين",suf:"%"},{v:C.inquiries??null,l:"استفسارات من المنصات"}];
+ const S=[{v:C.content??n,l:C.contentLabel||"محتوى في الخطة الحالية"},{v:C.growth??null,l:C.growthLabel||"نمو المتابعين",suf:"%"},{v:C.inquiries??null,l:C.inquiriesLabel||"استفسارات من المنصات"}];
  const box=document.getElementById("cvS");const hasData=C.growth!=null||C.inquiries!=null;if(!hasData){box.remove()}if(hasData)box.innerHTML=S.map(s=>`<div><b data-v="${s.v??""}" data-s="${s.suf||""}">${s.v==null?"—":"0"}</b><span>${s.l}</span></div>`).join("")+(S.some(s=>s.v==null)?`<p class="cv-note">${C.note||"تبدأ القراءة من 11 أكتوبر، وتُحدّث الأرقام شهريًا."}</p>`:"");
  const G=d.guides||[];document.getElementById("cvG").innerHTML=G.map(g=>g.m?`<a href="#" data-gp="${g.m.id}" data-fn="${g.fn}">${g.t}<i>تحميل</i></a>`:g.u?`<a href="${g.u}" target="_blank" rel="noopener">${g.t}<i>فتح</i></a>`:`<span class="g0">${g.t}<i>قريبًا</i></span>`).join("");
  const cv=document.querySelector(".cover");let seen=false;try{seen=sessionStorage.getItem("tcw-cv")==="1";sessionStorage.setItem("tcw-cv","1")}catch(e){}
