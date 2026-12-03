@@ -241,10 +241,10 @@ function weeksHTML(start,nw,f,lab){let h="",openW=null;
   if(!list.length)continue;
   const now=Date.now(),inW=now>=s.getTime()&&now<e.getTime()+864e5;if(inW)openW=w;
   const n=k=>list.filter(([x])=>eff(x)===k).length,sm=[["منشور",n("منشور")],["مجدول",n("مجدول")],["جاهز",n("جاهز")]].filter(([,c])=>c).map(([k,c])=>`${c} ${k}`).join(" · ");
-  const ee=PLAN&&lab==="plan"&&new Date(PLAN.start+"T00:00:00").getMonth()!==e.getMonth()?new Date(s.getFullYear(),s.getMonth()+1,0):e;
+  const ee=start.getMonth()!==e.getMonth()?new Date(s.getFullYear(),s.getMonth()+1,0):e;
   h+=`<details class="week wk" data-w="${w}"><summary class="wh"><h2>الأسبوع ${w+1}</h2><span>${s.getDate()}/${s.getMonth()+1} – ${ee.getDate()}/${ee.getMonth()+1}</span><em>${list.length} بنود${sm?" · "+sm:""}</em><i class="chev" aria-hidden="true"></i></summary><div class="grid">${list.map(([x,i])=>card(x,i)).join("")}</div></details>`}
  return [h,openW]}
-let PLAN={start:"2026-11-01",weeks:5,title:"خطة نوفمبر 2026"},ARCH=[];
+let PLAN={start:"2026-12-06",weeks:4,title:"خطة ديسمبر 2026"},ARCH=[];
 function render(f){const start=new Date(PLAN.start+"T00:00:00");const [h,openW]=weeksHTML(start,PLAN.weeks,f,"plan");
  document.getElementById("weeks").innerHTML=h;
  const ds=[...document.querySelectorAll("#weeks details.wk")];if(f!=="all")ds.forEach(d=>d.open=true);else{const t=ds.find(d=>+d.dataset.w===openW)||(Date.now()<start.getTime()?ds[0]:ds[ds.length-1]);if(t)t.open=true}
@@ -259,7 +259,7 @@ document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")
 ITEMS=data.items;EXTRA=data.extra;STORIES=data.stories||[];if(data.plan)PLAN=data.plan;ARCH=data.archive||[];
  const reg=m=>{if(!m)return;[].concat(m.src,m.poster||[]).forEach(x=>{if(x&&x.id)IDX[x.id]=x})};ITEMS.forEach(x=>reg(x.m));EXTRA.forEach(x=>reg(x.m));STORIES.forEach(x=>reg(x.m));(data.reports||[]).forEach(r=>(r.files||[]).forEach(f=>IDX[f.m.id]=f.m));(data.guides||[]).forEach(g=>{if(g.m)IDX[g.m.id]=g.m});(data.archive||[]).forEach(A=>{if(A.file)IDX[A.file.m.id]=A.file.m});
  const ready=ITEMS.filter(x=>x.iso>=PLAN.start&&x.st==="جاهز").length;
- const CUR=ITEMS.filter(x=>x.iso>=PLAN.start);const stc=s=>CUR.filter(x=>eff(x)===s).length;document.getElementById("prog").innerHTML=`${[["منشور",stc("منشور")],["مجدول",stc("مجدول")],["جاهز",ready]].filter(([,c])=>c).map(([k,c])=>`<b>${c}</b> ${k}`).join(" · ")} · من ${CUR.length} بندًا`;
+ const CUR=ITEMS.filter(x=>x.iso>=PLAN.start);const stc=s=>CUR.filter(x=>eff(x)===s).length;{const pt=[["منشور",stc("منشور")],["مجدول",stc("مجدول")],["جاهز",ready]].filter(([,c])=>c).map(([k,c])=>`<b>${c}</b> ${k}`).join(" · ");document.getElementById("prog").innerHTML=pt?`${pt} · من ${CUR.length} بندًا`:`<b>${CUR.length}</b> بندًا مخططًا`}
  document.getElementById("extraGrid").innerHTML=EXTRA.map((x,i)=>`<article class="card"><button class="media" data-x="${i}" aria-label="عرض القالب: ${x.topic}"><img data-k="${x.m.src.id}" alt="" class="loading"></button><div class="body"><div class="topic">${x.topic}</div></div></article>`).join("");
  const ranked=ITEMS.map((x,i)=>[x,i]).filter(([x])=>x.perf).sort((A,B)=>B[0].perf.views-A[0].perf.views);
  TOP=new Set(ranked.slice(0,3).map(([,i])=>i));window.RANKED=ranked;
