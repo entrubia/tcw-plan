@@ -1,6 +1,6 @@
 # استرجاع المصادر: python3 tools/restore.py <كلمة المرور> [مجلد الإخراج=src]
 # 1) نزّل أحدث نسخة من الفرع backup إلى vault/source.bin:
-#    gh api -H "Accept: application/vnd.github.raw" "repos/entrubia/tcw-plan/contents/source.bin?ref=backup" > vault/source.bin
+#    git clone -b backup --depth 1 <رابط المستودع> /tmp/bk && cat /tmp/bk/source.bin.part* > vault/source.bin
 # 2) شغّل هذا الملف من جذر المستودع؛ يفك المصادر ثم يعيد بناء site/media من ملفات d/
 import sys,io,os,tarfile,hashlib,json,shutil
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
