@@ -132,16 +132,17 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 .cv-stats b{display:block;font-weight:800;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
 .cv-stats span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
 .cv-note{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:2px}
-.cv-gd{width:100%;margin-top:44px;text-align:start}
+.cv-gd{width:min(1080px,calc(100vw - 40px));margin-top:44px;text-align:start}
 .cv-gd h2{font-weight:800;font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:0}
-#cvG{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#cvG a,#cvG span.g0{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.4;white-space:nowrap}
+#cvG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cvG a,#cvG span.g0{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.4;min-width:0}
 #cvG a:hover{border-color:var(--ink)}
 #cvG a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #cvG i{font-style:normal;flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
 #cvG a i{background:var(--ink);color:var(--bg)}
 #cvG span.g0{color:var(--muted)}#cvG span.g0 i{background:var(--sunk);color:var(--muted)}
-@media (max-width:560px){#cvG{grid-template-columns:1fr}}
+@media (max-width:1080px){#cvG{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cv-gd{width:100%}#cvG{grid-template-columns:minmax(0,1fr)}}
 .cv-go{margin-top:40px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:10px 22px;border-radius:999px}
 .cv-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 body.oncover .tabs,body.oncover header .ttl{display:none}
